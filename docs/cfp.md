@@ -61,6 +61,37 @@ What makes an agent trustworthy? A knowledge layer: a governed graph between you
 - A build and testing approach: source-of-truth loaders, a spec checked against the graph, and evals for the agent.
 - Early evidence on what a knowledge layer buys in accuracy and cost, from one indicative benchmark.
 
+## Table of contents (topics in the talk)
+
+| # | Topic | In a line |
+|---|---|---|
+| 1 | Why agents need a knowledge layer | An agent is only as reliable as the knowledge it can reach. |
+| 2 | What a knowledge layer is | A shared, governed graph between your data and your agents, and when it is the right choice. |
+| 3 | MineCorp: an unlikely domain | A fictional Minecraft company, its workers, and the questions they ask. |
+| 4 | Structuring the graph | Domain, lexical and bridge graphs, a trace for every answer, and candidate versus confirmed knowledge. |
+| 5 | Building and governing it | Loaders from the source of truth, a spec tested against the graph, evals, and the lessons learned. |
+| 6 | Live demo | In-game chat, and the explanation that shows the graph path behind each answer. |
+| 7 | What it buys, measured | A small model with the graph against a large model without it, on accuracy and cost. |
+| 8 | The enterprise twin and the pattern to take home | Recipes are a bill of materials, processes are runbooks: a reusable pattern. |
+
+### What each topic covers
+
+**1. Why agents need a knowledge layer.** An agent is only as reliable as the knowledge it can reach. Put everything in the prompt and it gets expensive and stale; give the agent free rein over your databases and it has to guess what your schema means. The talk starts from what an agent needs in order to be trusted with real work.
+
+**2. What a knowledge layer is.** A shared, governed graph that sits between your data and your agents, so the agents stay light and the graph does the remembering. Its three parts are the ontology, the data and the memory, with a thin client and an agent that can only call purpose-built, read-only tools. How it compares with prompt-stuffing, retrieval on its own and free-form text-to-query, and when it is the right choice for your problem.
+
+**3. MineCorp: an unlikely domain.** MineCorp is a fictional company in Minecraft that turns raw materials into higher-value products. Its workers are the players, and the agent answers their questions ("what do I need for a diamond pickaxe?", "where do I find diamonds?", "how do I avoid the Endermen?"). What its graph holds: recipes, mobs, biomes, villager trades and enchantments, defined step-by-step processes, text from the community wiki, and agent memory linked to the player.
+
+**4. Structuring the graph.** A domain graph built from authoritative data, a lexical graph built from text, and a bridge between them, plus a decision trace for every answer. Knowledge that a machine extracts stays a candidate until a person confirms it. Why this structure lets the agent find the right source for each question.
+
+**5. Building and governing it.** Loading from the source of truth, keeping the model as a validated spec that is tested against the live graph, and evals that catch drift. The lessons learned along the way, including a similarity threshold that threw away the right answer.
+
+**6. Live demo.** MineCorp in action: questions in the in-game chat, then the explanation that opens in the game and shows the graph path behind each answer.
+
+**7. What it buys, measured.** Early benchmark results on accuracy and cost, comparing a small model with the graph against a large model without it. The results are indicative, and the talk says how they were measured and where they could mislead.
+
+**8. The enterprise twin and the pattern to take home.** Every part of MineCorp has an enterprise twin: recipes are a bill of materials, processes are runbooks, the wiki is your internal documentation, read-only tools are access control, candidate versus confirmed knowledge is human approval, and the decision trace is the audit trail. You leave with a reusable pattern for any domain built on catalogues and processes: runbooks, supply chains, support and operations.
+
 ## Where the content comes from in this repo
 
 - The knowledge layer framing: the two Neo4j posts listed in [AGENTS.md](../AGENTS.md) under Sources.
